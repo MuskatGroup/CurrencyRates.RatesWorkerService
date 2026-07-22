@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CurrencyRates.RatesWorker/CurrencyRates.RatesWorker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CurrencyRates.RatesWorker.UnitTests/CurrencyRates.RatesWorker.UnitTests.csproj" />
+  </Folder>
+</Solution>

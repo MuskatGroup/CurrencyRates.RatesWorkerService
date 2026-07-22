@@ -1,0 +1,33 @@
+---
+description: RatesWorkerService — синхронизация курсов с CBR
+alwaysApply: true
+---
+
+# RatesWorkerService
+
+## Ответственность
+
+- Фоновый `BackgroundService` / `IHostedService`
+- Периодический запрос: http://www.cbr.ru/scripts/XML_daily.asp
+- Upsert в таблицу `currency`
+
+## CBR XML
+
+- Кодировка ответа: windows-1251
+- Парсить: CharCode, Name, Value, Nominal
+- Rate к рублю: `Value / Nominal` (запятая → точка в decimal)
+- Id валюты: CharCode или NumCode — выбрать один подход и держать консистентно
+
+## Структура
+
+```
+src/
+  CurrencyRates.RatesWorker/     # Worker, CbrClient, XmlParser
+```
+
+## Правила
+
+- HttpClient через IHttpClientFactory
+- Логировать ошибки сети, не падать навсегда — retry с backoff
+- Unit-тесты не обязательны по ТЗ, но парсер можно покрыть
+- Не трогать таблицы user / favorites
