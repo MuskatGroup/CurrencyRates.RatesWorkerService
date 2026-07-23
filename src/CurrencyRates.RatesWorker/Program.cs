@@ -25,7 +25,11 @@ builder.Services.AddDbContext<WorkerDbContext>(options =>
 
 builder.Services.AddSingleton<CbrXmlParser>();
 builder.Services.AddScoped<ICurrencyUpsertRepository, CurrencyUpsertRepository>();
-builder.Services.AddHttpClient<CbrClient>();
+builder.Services.AddHttpClient<CbrClient>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(30);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("CurrencyRates.RatesWorker/1.0");
+});
 builder.Services.AddHostedService<RatesSyncWorker>();
 
 var host = builder.Build();

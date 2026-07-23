@@ -39,7 +39,15 @@ public sealed class CbrClient
         var xml = await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
 
         var rates = _parser.Parse(xml);
-        _logger.LogInformation("Parsed {Count} currency rates from CBR", rates.Count);
+        if (rates.Count == 0)
+        {
+            _logger.LogWarning("CBR XML parsed successfully but contained no currency rates");
+        }
+        else
+        {
+            _logger.LogInformation("Parsed {Count} currency rates from CBR", rates.Count);
+        }
+
         return rates;
     }
 }
