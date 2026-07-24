@@ -3,17 +3,24 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CurrencyRates.RatesWorker.Persistence;
 
+/// <summary>
+/// Реализация upsert-репозитория курсов валют через EF Core.
+/// </summary>
 public sealed class CurrencyUpsertRepository : ICurrencyUpsertRepository
 {
     private readonly WorkerDbContext _dbContext;
     private readonly ILogger<CurrencyUpsertRepository> _logger;
 
+    /// <summary>
+    /// Создаёт репозиторий с контекстом БД и логгером.
+    /// </summary>
     public CurrencyUpsertRepository(WorkerDbContext dbContext, ILogger<CurrencyUpsertRepository> logger)
     {
         _dbContext = dbContext;
         _logger = logger;
     }
 
+    /// <inheritdoc />
     public async Task UpsertAsync(IReadOnlyList<CbrCurrencyRate> rates, CancellationToken cancellationToken)
     {
         if (rates.Count == 0)

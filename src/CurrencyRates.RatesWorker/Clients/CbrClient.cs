@@ -6,6 +6,9 @@ using Microsoft.Extensions.Options;
 
 namespace CurrencyRates.RatesWorker.Clients;
 
+/// <summary>
+/// HTTP-клиент для загрузки XML с курсами валют с сайта ЦБ РФ.
+/// </summary>
 public sealed class CbrClient
 {
     private static readonly Encoding Windows1251 = Encoding.GetEncoding("windows-1251");
@@ -15,6 +18,9 @@ public sealed class CbrClient
     private readonly CbrSyncOptions _options;
     private readonly ILogger<CbrClient> _logger;
 
+    /// <summary>
+    /// Создаёт клиент с настроенным <see cref="HttpClient"/>, парсером и параметрами синхронизации.
+    /// </summary>
     public CbrClient(
         HttpClient httpClient,
         CbrXmlParser parser,
@@ -27,6 +33,11 @@ public sealed class CbrClient
         _logger = logger;
     }
 
+    /// <summary>
+    /// Загружает XML с курсами валют и возвращает распарсенный список.
+    /// </summary>
+    /// <param name="cancellationToken">Токен отмены HTTP-запроса.</param>
+    /// <returns>Список курсов валют к рублю.</returns>
     public async Task<IReadOnlyList<CbrCurrencyRate>> FetchRatesAsync(CancellationToken cancellationToken)
     {
         _logger.LogInformation("Fetching CBR rates from {Url}", _options.Url);

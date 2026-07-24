@@ -4,10 +4,18 @@ using CurrencyRates.RatesWorker.Models;
 
 namespace CurrencyRates.RatesWorker.Parsing;
 
+/// <summary>
+/// Парсер XML-ответа ЦБ РФ с ежедневными курсами валют (элементы <c>Valute</c>).
+/// </summary>
 public sealed class CbrXmlParser
 {
     private static readonly CultureInfo RussianCulture = CultureInfo.GetCultureInfo("ru-RU");
 
+    /// <summary>
+    /// Разбирает XML и вычисляет курс каждой валюты к рублю (<c>Value / Nominal</c>).
+    /// </summary>
+    /// <param name="xml">Текст XML-ответа ЦБ РФ.</param>
+    /// <returns>Список распознанных курсов; некорректные элементы пропускаются.</returns>
     public IReadOnlyList<CbrCurrencyRate> Parse(string xml)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(xml);

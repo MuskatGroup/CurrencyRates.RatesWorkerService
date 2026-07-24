@@ -5,12 +5,18 @@ using Microsoft.Extensions.Options;
 
 namespace CurrencyRates.RatesWorker.Workers;
 
+/// <summary>
+/// Фоновый сервис периодической синхронизации курсов валют с сайта ЦБ РФ.
+/// </summary>
 public sealed class RatesSyncWorker : BackgroundService
 {
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly CbrSyncOptions _options;
     private readonly ILogger<RatesSyncWorker> _logger;
 
+    /// <summary>
+    /// Создаёт worker с фабрикой scope, настройками синхронизации и логгером.
+    /// </summary>
     public RatesSyncWorker(
         IServiceScopeFactory scopeFactory,
         IOptions<CbrSyncOptions> options,
